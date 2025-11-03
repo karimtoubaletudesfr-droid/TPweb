@@ -1,0 +1,13 @@
+{% extends "bonnes_lectures/base.html" %}
+{% load django_bootstrap5 %}
+{% block title %}{{ book.title}} {% endblock %}
+{% block description %}un petit aperçus sur {{ book.title}} {% endblock %}
+{% block main %}
+     <div class="p-4 bg-light rounded shadow-sm mb-5">
+        <h1 class="mb-4 text-center">Bonnes lectures</h1>
+        <p class="lead">Vous souhaitez des avis sur les dernières nouveautés littéraires ? Vous souhaitez des recommandations pertinentes pour choisir votre prochain livre ? Vous êtes là où il faut !</p>
+        <p>Feuilletez les critiques de millions d’ouvrages passés en revue par des lecteurs comme vous.</p>
+        <p>Créez votre profil, dites-nous quels sont les derniers titres que vous avez aimés, ou vos genres favoris, et nous vous conseillerons.</p>
+    </div>
+    {% endblock %}
+    

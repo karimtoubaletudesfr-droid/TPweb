@@ -1,0 +1,33 @@
+{% extends "bonnes_lectures/base.html" %}
+{% load django_bootstrap5 %}
+{% block title %}Liste des Auteurs {% endblock %}
+{% block description %}Touts les Auteurs {% endblock %}
+{% block main %}
+        <table class="table table-hover">
+        <thead>
+            <tr>
+                <th scope="col">#id</th>
+                <th scope="col">Nom </th>
+                <th scope="col">Prénom</th>
+                <th colspan="3" scope="col" class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>{% for author in authors %}
+            <tr>
+            <th scope="row">{{author.id}}</th>
+            <td>{{author.last_name}}</td>
+            <td>{{author.first_name}}</td>
+            <td><a class="btn" href="{% url 'afficher_author' author.id %}"><i class="bi bi-info-circle"></i> plus d'info</a></td>
+            <td><a class="btn" href="{% url 'delete_author' author.id %}"> <i class="bi bi-trash"></i> Suprimer</a></td>
+            <td><a class="btn" href="{% url 'alter_author' author.id %}"> <i class="bi bi-pencil"></i> Modifier</a></td>
+
+            </tr>
+            
+
+        {% endfor %}</tbody>
+        
+
+    </table>
+<a class="btn btn-outline-dark w-100 my-5 " href="{% url 'new_author' %}" role="button"> <i class=" bi bi-plus-circle me-5"></i >Ajouter un auteur </a>
+   
+{% endblock %}

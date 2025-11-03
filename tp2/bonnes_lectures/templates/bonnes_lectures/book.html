@@ -1,0 +1,54 @@
+{% extends "bonnes_lectures/base.html" %}
+{% load django_bootstrap5 %}
+{% block title %}{{ book.title}} {% endblock %}
+{% block description %}un petit aperçus sur {{ book.title}} {% endblock %}
+{% block main %}
+<div class="container my-5">
+    <div class="row justify-content-evenly g-4">
+        <div class="col-md-4 col-sm-6">
+            <div class="card h-100 shadow-sm">
+                {% if book.image %}
+                <img src="{{ book.image.url }}" class="card-img-top" alt="Couverture de {{ book.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ book.title }}</h5>
+                    <p class="card-text"><b>Publisher:</b> {{ book.publisher }}</p>
+                    <p class="card-text"><b>Author:</b> {{ book.author }}</p>
+                    <p class="card-text"><b>Year:</b> {{ book.year }}</p>
+                    <p class="card-text"><b>ISBN:</b> {{ book.isbn }}</p>
+                    <p class="card-text"><b>Back Cover:</b> {{ book.backCover }}</p>
+                </div>
+                <a class="btn btn-outline-secondary" href="{% url 'afficher_touts_les_livre' %}">retour</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+<hr>
+<div class="container mt-4" id="commantaire_associer">
+    <h3 class="mb-3">Commentaires associés</h3>
+
+    {% if reviews %}
+    {% for review in reviews %}
+    <div class="card mb-3" style="border: 1px solid #ccc;">
+        <div class="card-body">
+            <h5 class="card-title">Avis #{{ review.id }}</h5>
+            <p class="card-text" style="white-space: pre-wrap;">{{ review.text }}</p>
+        </div>
+        <div class="card-footer" style="font-size: 0.9em; color: #555;">
+            Publié le {{ review.publication_date|date:"d/m/Y" }} — Note : {{ review.rating }}/5 ⭐
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p>Aucun avis n’a encore été publié pour ce livre.</p>
+    {% endif %}
+    <a class="btn btn-outline-dark w-100 my-5 " href="{% url 'new_review' %}" role="button"> <i class=" bi bi-plus-circle me-5"></i >Faire un commantaire </a>
+</div>
+
+
+</div>
+
+
+
+{% endblock %}

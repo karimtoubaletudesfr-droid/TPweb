@@ -1,0 +1,23 @@
+{% extends "bonnes_lectures/base.html" %}
+{% load django_bootstrap5 %}
+{% block title %}{{ review.book.title}} {% endblock %}
+{% block description %}{% endblock %}
+{% block main %}
+<div class="container my-5">
+    <div class="row justify-content-evenly g-4">
+        <div class="col-md-4 col-sm-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ review.book.title }}</h5>
+                    <p class="card-text"><b>publication_date:</b> {{ review.publication_date }}</p>
+                    <p class="card-text"><b>text:</b> {{ review.text }}</p>
+                    <p class="card-text"><b>rating:</b> {{ review.rating }} ⭐</p>
+
+                </div>
+                <a class="btn btn-outline-secondary" href="{% url 'afficher_touts_les_review' %}">retour</a>
+            </div>
+            
+        </div>
+    </div>
+</div>
+{% endblock %}

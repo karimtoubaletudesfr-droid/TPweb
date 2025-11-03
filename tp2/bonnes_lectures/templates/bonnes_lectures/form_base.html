@@ -1,0 +1,36 @@
+{% load django_bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+{% bootstrap_messages %}
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire</title>
+</head>
+
+<body class="bg-light d-flex justify-content-center align-items-center min-vh-100">
+
+    <div class="card shadow-lg p-4 " style="width: 100%; max-width: 500px;">
+        <h2 class="text-center mb-4">{% block form_title %}Formulaire{% endblock %}</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% bootstrap_form form %}
+
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{% block cancel_url %}#{% endblock %}" class="btn btn-outline-secondary">
+                    Annuler
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    {% block submit_label %}Envoyer{% endblock %}
+                </button>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>

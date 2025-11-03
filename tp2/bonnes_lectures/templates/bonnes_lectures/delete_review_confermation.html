@@ -1,0 +1,6 @@
+{% extends "bonnes_lectures/delete_confirmation_base.html" %}
+{% load django_bootstrap5 %}
+{% block title %} {{ review.book.title}} {% endblock %}
+{% block message %} Es-tu sûr de vouloir supprimer le comentaire sur le Livre  {% endblock %}
+{% block element_title %} {{ review.book.title}} {% endblock %}
+{% block return_link %} {% url 'afficher_touts_les_review' %} {% endblock %}

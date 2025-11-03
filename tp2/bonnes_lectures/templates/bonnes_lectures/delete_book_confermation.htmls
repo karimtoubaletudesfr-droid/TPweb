@@ -1,0 +1,41 @@
+{# Load the tag library #}
+{% load django_bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+{% bootstrap_messages %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>delete_book</title>
+</head>
+
+<body class="container  d-flex justify-content-evenly my-5  text-center">
+
+    <div class="card mx-3 my-3 cen" style="width: 20rem;">
+        <div class="card-header">
+            <h2>Confirmer la suppression</h2>
+        </div>
+        <div class="card-body my-5">
+            <div><p>Es-tu sûr de vouloir supprimer le livre : <strong>{{ book.title }}</strong> ?</p></div>
+        </div>
+        <div class=" container text-center card-footer">
+            <form method="post">
+                {% csrf_token %}
+                <button class="btn btn-danger mx-3" type="submit">Oui, supprimer</button>
+                <a class="btn btn-success mx-3 my-3" href="{% url 'afficher_touts_les_livres' %}">Annuler</a>
+            </form>
+
+        </div>
+    </div>
+
+
+
+
+
+
+</body>
+
+</html>

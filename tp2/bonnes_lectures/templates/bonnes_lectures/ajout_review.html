@@ -1,0 +1,5 @@
+{% extends "bonnes_lectures/form_base.html" %}
+{% load django_bootstrap5 %}
+{% block form_title %}Ajouter un Comentaire{% endblock %}
+{% block cancel_url %}{% url 'afficher_touts_les_review' %}{% endblock %}
+{% block submit_label %}Enregistrer{% endblock %}

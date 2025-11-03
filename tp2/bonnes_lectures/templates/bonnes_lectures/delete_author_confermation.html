@@ -1,0 +1,6 @@
+{% extends "bonnes_lectures/delete_confirmation_base.html" %}
+{% load django_bootstrap5 %}
+{% block title %} {{author.first_name}}{{author.last_name}} {% endblock %}
+{% block message %} Es-tu sûr de vouloir supprimer le'auteur  {% endblock %}
+{% block element_title %} {{author.first_name}}{{author.last_name}} {% endblock %}
+{% block return_link %} {% url 'afficher_touts_les_author' %} {% endblock %}

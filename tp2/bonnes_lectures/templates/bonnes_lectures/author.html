@@ -1,0 +1,19 @@
+{% extends "bonnes_lectures/base.html" %}
+{% load django_bootstrap5 %}
+{% block title %}{{ author.first_name }} {{ author.last_name }}{% endblock %}
+{% block description %}{% endblock %}
+{% block main %}
+<div class="container my-5">
+    <div class="row justify-content-evenly g-4">
+        <div class="col-md-4 col-sm-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ author.first_name }} {{ author.last_name }} </h5>
+                </div>
+                <a class="btn btn-outline-secondary" href="{% url 'afficher_touts_les_author' %}">retour</a>
+            </div>
+            
+        </div>
+    </div>
+</div>
+{% endblock %}

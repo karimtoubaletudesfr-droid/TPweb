@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Book</title>
+</head>
+<body>
+    <h1> > Voulez - vous vraiment effacer le livre "{{book.title}}" ? </h1>
+    <ul>
+        <li> <p><b>publisher</b> </p>{{ book.publisher}}</li>
+        <li> <p><b>year</b> </p>{{ book.year}}</li>
+        <li> <p><b>isbn</b> </p>{{ book.isbn}}</li>
+        <li> <p><b>backCover</b></p>{{ book.backCover}}</li>
+        <li> <p><b>cover</b> </p>{{ book.cover}}</li>
+        
+    </ul>
+    <form method="post">
+        {% csrf_token %}
+                {{ form }}
+    <button type="submit" name="delete">Effacer</button>
+    </form>
+   
+</body>
+</html>
